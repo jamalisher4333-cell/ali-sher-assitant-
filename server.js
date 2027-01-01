@@ -68,7 +68,7 @@ app.post('/api/chat', async (req, res) => {
   try { reply = await askMetaAI(history, message); } catch (e) { console.log(e.message); }
   if (!reply && process.env.GEMINI_API_KEY) {
     try {
-      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=' + process.env.GEMINI_API_KEY, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ systemInstruction:{parts:[{text:''}]}, contents:[{role:'user',parts:[{text:message}]}] }) });
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=' + process.env.GEMINI_API_KEY, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ systemInstruction:{parts:[{text:''}]}, contents:[{role:'user',parts:[{text:'Current date and time in Pakistan: '+new Date().toLocaleString('en-PK',{timeZone:'Asia/Karachi'})+'. User: '+message}]}] }) });
       const d = await r.json(); reply = d.candidates?.[0]?.content?.parts?.[0]?.text || null;
     } catch(e){ console.log(e.message); }
   }
