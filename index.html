@@ -43,6 +43,6 @@ const sid=localStorage.sid||(localStorage.sid='s'+Date.now());const chat=documen
 function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
 async function ask(t){t=(t||'').trim();if(!t)return;document.getElementById('in').value='';add(t,'me');const w=add('…','bot');try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sid,message:t})});const d=await r.json();w.textContent=d.reply;speak(d.reply)}catch(e){w.textContent='Sorry, connection problem.'}}
 async function history(){try{const r=await fetch('/api/history/'+sid);const d=await r.json();add(JSON.stringify(d).slice(0,600),'bot')}catch(e){add('History nahi mili','bot')}}
-function speak(t){try{speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}}
+function speak(t){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}}
 function voice(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('Voice sirf Chrome mein chalta hai');const r=new R();r.lang='ur-PK';r.onresult=e=>ask(e.results[0][0].transcript);r.onerror=e=>alert('Mic allow karo Chrome mein: '+e.error);r.start()}
 </script></body></html>
